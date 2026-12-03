@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="th">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ติดตามงานซ่อมท่อ · กปภ.สาขากระบี่</title>
+<meta name="description" content="ความคืบหน้างานซ่อมท่อขนาดใหญ่และการหยุดจ่ายน้ำ เวลาคาดว่าแล้วเสร็จ และภาพจากหน้างาน">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pwa-krabi-report.github.io/repair/">
+<meta property="og:title" content="ติดตามงานซ่อมท่อขนาดใหญ่ · กปภ.สาขากระบี่">
+<meta property="og:description" content="ความคืบหน้า เวลาคาดว่าแล้วเสร็จ และภาพจากหน้างาน อัปเดตสดตลอด 24 ชั่วโมง">
+<meta property="og:image" content="https://pwa-krabi-report.github.io/repair/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: แถบหัวสีกรมท่า > สรุปตัวเลข > เครื่องมือค้นหา > การ์ดงานแบบ "สถานะก่อน รายละเอียดทีหลัง" */
+:root{
+  --navy:#0a3a73; --brand:#0d5bb5; --brand-soft:#e7f0fb; --water:#1696d2;
+  --bg:#f2f5f9; --card:#ffffff; --ink:#132a43; --muted:#5d6f83; --line:#dde5ee; --chip:#eef3f8;
+  --em:#c0362c; --em-soft:#fdeceb; --pl:#1d63c4; --pl-soft:#e8f0fc;
+  --ok:#13804b; --ok-soft:#e5f5ec; --warn:#a85a00; --warn-soft:#fff3df; --teal:#0b7f86; --teal-soft:#e2f4f5;
+  --font:"IBM Plex Sans Thai","Sarabun","Noto Sans Thai",Tahoma,sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --navy:#081f3e; --brand:#5ea3ef; --brand-soft:#16304f; --water:#4cb6e6;
+  --bg:#0c1622; --card:#14212f; --ink:#e4edf6; --muted:#9db0c4; --line:#263849; --chip:#1c2d3f;
+  --em:#f08178; --em-soft:#3a1c1b; --pl:#7fb0f3; --pl-soft:#172b46;
+  --ok:#5fcf93; --ok-soft:#14301f; --warn:#f2b45c; --warn-soft:#352711; --teal:#5fcfd6; --teal-soft:#123234; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#081f3e; --brand:#5ea3ef; --brand-soft:#16304f; --water:#4cb6e6;
+  --bg:#0c1622; --card:#14212f; --ink:#e4edf6; --muted:#9db0c4; --line:#263849; --chip:#1c2d3f;
+  --em:#f08178; --em-soft:#3a1c1b; --pl:#7fb0f3; --pl-soft:#172b46;
+  --ok:#5fcf93; --ok-soft:#14301f; --warn:#f2b45c; --warn-soft:#352711; --teal:#5fcfd6; --teal-soft:#123234; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+/* ---------- หัว ---------- */
+.top{background:linear-gradient(160deg,var(--navy),#0d4f9a 70%,#126bb8);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{padding-block:18px 0}
+.brandrow{display:flex;align-items:center;gap:12px}
+.emb{width:46px;height:46px;border-radius:50%;background:#fff;flex:none;display:block;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.brandrow .org{font-size:13px;opacity:.85;letter-spacing:.2px}
+.brandrow h1{margin:0;font-size:21px;line-height:1.3;font-weight:700;text-wrap:balance}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;background:rgba(255,255,255,.14);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 -34px;position:relative;z-index:1}
+.stat{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 6px 18px rgba(10,40,80,.12);border:1px solid var(--line)}
+.stat b{display:block;font-size:28px;line-height:1.1;font-weight:700}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.em b{color:var(--em)} .stat.pl b{color:var(--pl)} .stat.ok b{color:var(--ok)}
+/* ---------- เครื่องมือ ---------- */
+main.wrap{padding-block:50px 28px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 260px;min-width:0;position:relative}
+.search input{width:100%;min-height:46px;padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px;flex:0 1 auto;overflow-x:auto}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 13px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.banner{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--warn-soft);color:var(--warn);font-size:14.5px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 10px}
+.sec h2{margin:0;font-size:18px;font-weight:700}
+.sec span{font-size:13.5px;color:var(--muted)}
+.empty{padding:22px 16px;border:1px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--muted);background:var(--card)}
+/* ---------- การ์ดงาน ---------- */
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px 20px;margin-bottom:14px;overflow:hidden;scroll-margin-top:12px}
+.job::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--stripe,var(--pl))}
+.job.em{--stripe:var(--em)} .job.restore{--stripe:var(--teal)} .job.done{--stripe:var(--ok)} .job.soon{--stripe:var(--pl)}
+.jh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;border-radius:99px;padding:3px 10px}
+.tag.em{background:var(--em-soft);color:var(--em)} .tag.pl{background:var(--pl-soft);color:var(--pl)}
+.tag.area{background:var(--chip);color:var(--muted);font-weight:500}
+.tag.st{margin-left:auto;background:var(--brand-soft);color:var(--brand)}
+.job.done .tag.st{background:var(--ok-soft);color:var(--ok)} .job.restore .tag.st{background:var(--teal-soft);color:var(--teal)}
+.job h3{margin:8px 0 12px;font-size:19px;line-height:1.4;font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
+.core{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}
+.ring{position:relative;width:104px;height:104px}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:var(--line)} .ring .fg{stroke:var(--brand);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.job.done .ring .fg{stroke:var(--ok)} .job.restore .ring .fg{stroke:var(--teal)} .job.em .ring .fg{stroke:var(--em)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:700}
+.ringw{display:flex;flex-direction:column;align-items:center;gap:4px}.ringw small{font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
+.clock{border-radius:14px;padding:12px 14px;background:var(--brand-soft);min-width:0}
+.clock .lb{font-size:13px;color:var(--muted)}
+.clock .t{display:block;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:.5px;color:var(--brand)}
+.clock .sub{font-size:13.5px;color:var(--muted)}
+.clock.over{background:var(--warn-soft)} .clock.over .t{color:var(--warn)}
+.clock.done{background:var(--ok-soft)} .clock.done .t{color:var(--ok);font-size:24px}
+.clock.unknown .t{font-size:20px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin:16px 0 4px;position:relative}
+.steps::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:3px;background:var(--line);border-radius:3px}
+.steps .bar{position:absolute;left:10%;top:9px;height:3px;background:var(--brand);border-radius:3px}
+.job.done .steps .bar{background:var(--ok)} .job.restore .steps .bar{background:var(--teal)}
+.step{position:relative;text-align:center;font-size:11.5px;line-height:1.35;color:var(--muted);padding:0 2px}
+.step i{display:block;width:21px;height:21px;margin:0 auto 5px;border-radius:50%;background:var(--card);border:3px solid var(--line);position:relative;z-index:1}
+.step.on i{border-color:var(--brand);background:var(--brand)} .step.cur{color:var(--ink);font-weight:600}
+.step.cur i{background:var(--card);box-shadow:0 0 0 4px var(--brand-soft)}
+.job.done .step.on i{border-color:var(--ok);background:var(--ok)} .job.restore .step.on i{border-color:var(--teal);background:var(--teal)}
+.impact{margin-top:12px;display:flex;gap:10px;padding:11px 13px;border-radius:12px;background:var(--chip)}
+.impact svg{flex:none;width:20px;height:20px;stroke:var(--water);margin-top:2px}
+.impact b{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.advice{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14.5px}
+.advice h4{margin:0 0 4px;font-size:15.5px}
+.advice p{margin:0 0 4px} .advice ul{margin:4px 0 0;padding-left:20px}
+.advice.restore{background:var(--teal-soft);color:var(--teal)} .advice.done{background:var(--ok-soft);color:var(--ok)}
+.ext{margin-top:12px;border-radius:12px;background:var(--warn-soft);color:var(--warn);padding:10px 13px;font-size:14px}
+.ext summary{cursor:pointer;font-weight:600;list-style:none} .ext summary::-webkit-details-marker{display:none}
+.ext summary::after{content:" ▾"} .ext ol{margin:8px 0 2px;padding-left:20px} .ext li{margin:4px 0}
+.photos{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scroll-snap-type:x mandatory}
+.photos a{flex:0 0 132px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--chip);scroll-snap-align:start;display:block}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos a.broken{display:grid;place-items:center;font-size:13px;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+.stale{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13.5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts a,.acts button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--brand);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
+.tl{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.tl summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32px}
+.tl ol{list-style:none;margin:10px 0 0;padding:0 0 0 16px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 14px 12px}
+.tl li::before{content:"";position:absolute;left:-23px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--brand);border:2px solid var(--card)}
+.tl time{font-size:13px;color:var(--muted)} .tl .s{font-weight:600}
+.pchip{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:600}
+.pdown{margin:4px 0 0;padding:5px 9px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:13.5px}
+.tl p{margin:2px 0 0;overflow-wrap:anywhere}
+.tl .photos a{flex-basis:110px}
+footer{border-top:1px solid var(--line);background:var(--card)}
+footer .wrap{padding-block:18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.hot{display:flex;gap:10px;flex-wrap:wrap}
+.hot a{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:600;text-decoration:none}
+.staff{color:var(--muted);text-decoration:none;font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px}.stat b{font-size:24px}.stat span{font-size:12px}.brandrow h1{font-size:18px}.live{display:none}
+  .core{grid-template-columns:88px 1fr}.ring,.ring svg{width:88px;height:88px}.ring b{font-size:21px}.clock .t{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}.ring .fg{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandrow">
+    <img class="emb" id="emb" alt="ตราการประปาส่วนภูมิภาค" src="data:image/jpeg;base64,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">
+    <div><div class="org">การประปาส่วนภูมิภาคสาขากระบี่</div><h1>ติดตามงานซ่อมท่อและการหยุดจ่ายน้ำ</h1></div>
+    <div class="live" id="live"><i></i><span id="liveText">กำลังโหลด…</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat em"><b class="num" id="nActive">–</b><span>กำลังดำเนินการ</span></div>
+    <div class="stat pl"><b class="num" id="nSoon">–</b><span>กำหนดหยุดจ่ายน้ำ</span></div>
+    <div class="stat ok"><b class="num" id="nDone">–</b><span>เสร็จใน 7 วัน</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="tools">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ค้นหาตำบล หมู่บ้าน หรือถนน" aria-label="ค้นหาพื้นที่"></label>
+    <div class="seg" role="group" aria-label="ประเภทงาน">
+      <button type="button" data-t="all" aria-pressed="true">ทั้งหมด</button>
+      <button type="button" data-t="emergency" aria-pressed="false">ท่อแตกฉุกเฉิน</button>
+      <button type="button" data-t="planned" aria-pressed="false">หยุดจ่ายน้ำตามแผน</button>
+    </div>
+  </div>
+  <div class="banner" id="demo" hidden>ตัวอย่างข้อมูลสมมติ ยังไม่ใช่สถานการณ์จริง</div>
+  <div class="banner" id="err" hidden role="alert"></div>
+
+  <div class="sec"><h2>กำลังดำเนินการ</h2><span id="cActive"></span></div><div id="active"></div>
+  <div class="sec"><h2>กำหนดการหยุดจ่ายน้ำ</h2><span>ควรสำรองน้ำก่อนเวลาเริ่ม</span></div><div id="soon"></div>
+  <div class="sec"><h2>เสร็จแล้วใน 7 วัน</h2><span id="cDone"></span></div><div id="done"></div>
+</main>
+
+<footer><div class="wrap">
+  <div>แจ้งเหตุหรือสอบถาม<div class="hot"><a href="tel:1662">☎ 1662 ตลอด 24 ชม.</a><a href="tel:075611354">สาขา 0 7561 1354</a></div>
+  <div style="margin-top:8px;font-size:13px">เวลาแล้วเสร็จเป็นการประมาณ อาจเปลี่ยนตามสภาพหน้างาน</div></div>
+  <a class="staff" id="staffLink" href="#">🔒 สำหรับเจ้าหน้าที่</a>
+</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var CONFIG = {
+    APP_URL: 'https://script.google.com/macros/s/AKfycbwzbr01Z_hhvW2Sp4Q9fBHfL9KG5lV_1opNU4lMnQKzVPQWdx8gyY6UTHdvvBxa_cn4/exec',
+    SHORT_URL: 'https://pwa-krabi-report.github.io/repair/',
+    CSV_JOBS: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTVVVHZrbhxU9rd44HSjmiCmQECrW5_KDgIqTOoGmRjfk4P_YodNGcu8gJ2V0DL5RbI6mtjvIm1bU0j/pub?single=true&output=csv&gid=850589472', CSV_UPDATES: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTVVVHZrbhxU9rd44HSjmiCmQECrW5_KDgIqTOoGmRjfk4P_YodNGcu8gJ2V0DL5RbI6mtjvIm1bU0j/pub?single=true&output=csv&gid=530755917',          /* ใส่ลิงก์ CSV ที่เผยแพร่จาก Sheet สาธารณะ (ใช้บนลิงก์สั้น) */
+    REFRESH_SECONDS: 60, STALE_HOURS: 3
+  };
+  var DONE = 'น้ำกลับสู่ปกติ', ANNOUNCED = 'ประกาศหยุดจ่ายน้ำ';
+  var STEPS = { emergency: ['รับแจ้ง', 'ตรวจสอบจุดรั่ว', 'กำลังซ่อม', 'ซ่อมเสร็จ เริ่มจ่ายน้ำ', 'น้ำกลับสู่ปกติ'],
+    planned: ['ประกาศหยุดจ่ายน้ำ', 'เริ่มหยุดจ่ายน้ำ', 'กำลังดำเนินการ', 'เสร็จแล้ว เริ่มจ่ายน้ำ', 'น้ำกลับสู่ปกติ'] };
+  var SHORT = { 'ตรวจสอบจุดรั่ว': 'ตรวจจุดรั่ว', 'ซ่อมเสร็จ เริ่มจ่ายน้ำ': 'เริ่มจ่ายน้ำ', 'เสร็จแล้ว เริ่มจ่ายน้ำ': 'เริ่มจ่ายน้ำ', 'ประกาศหยุดจ่ายน้ำ': 'ประกาศ', 'เริ่มหยุดจ่ายน้ำ': 'หยุดจ่ายน้ำ', 'กำลังดำเนินการ': 'ดำเนินการ', 'น้ำกลับสู่ปกติ': 'น้ำปกติ' };
+  var AUTO = { emergency: [10, 25, 60, 90, 100], planned: [0, 20, 60, 90, 100] };
+  var RESTORING = ['ซ่อมเสร็จ เริ่มจ่ายน้ำ', 'เสร็จแล้ว เริ่มจ่ายน้ำ'];
+  var $ = function (id) { return document.getElementById(id); };
+  var data = { jobs: [], updates: [] }, filter = 'all', openState = {}, scrolled = false, first = true;
+  $('staffLink').href = CONFIG.APP_URL + '?page=staff';
+
+  /* ---------- เวลา ---------- */
+  function pd(v) { var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(v || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 7, +m[5])) : null; }
+  var MO = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  function p2(n) { return ('0' + n).slice(-2); }
+  function bkk(d) { return new Date(d.getTime() + 7 * 36e5); }
+  function hm(v) { var d = pd(v); if (!d) return '-'; d = bkk(d); return p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ' น.'; }
+  function thd(v) { var d = pd(v); if (!d) return '-'; var b = bkk(d); return b.getUTCDate() + ' ' + MO[b.getUTCMonth()] + ' ' + String(b.getUTCFullYear() + 543).slice(2) + ' · ' + p2(b.getUTCHours()) + ':' + p2(b.getUTCMinutes()) + ' น.'; }
+  function dur(ms, sec) { var s = Math.max(0, Math.floor(Math.abs(ms) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    if (sec) return (d ? d + ' วัน ' : '') + p2(h) + ':' + p2(m) + ':' + p2(s % 60);
+    var o = []; if (d) o.push(d + ' วัน'); if (h) o.push(h + ' ชม.'); if (m || !o.length) o.push(m + ' นาที'); return o.join(' '); }
+  function ago(v) { var d = pd(v); if (!d) return '-'; var m = Math.round((Date.now() - d) / 6e4); return m < 1 ? 'เมื่อสักครู่' : m < 60 ? m + ' นาทีที่แล้ว' : m < 1440 ? Math.floor(m / 60) + ' ชม. ' + (m % 60) + ' นาทีที่แล้ว' : thd(v); }
+
+  /* ---------- สร้าง DOM ---------- */
+  function el(tag, a, kids) { var n = document.createElement(tag); a = a || {}; Object.keys(a).forEach(function (k) { if (k === 'text') n.textContent = a[k]; else if (k === 'cls') n.className = a[k]; else n.setAttribute(k, a[k]); });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); return n; }
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, a) { var n = document.createElementNS(NS, tag); Object.keys(a).forEach(function (k) { n.setAttribute(k, a[k]); }); return n; }
+
+  function typeOf(j) { return j.job_type === 'planned' ? 'planned' : 'emergency'; }
+  function isSoon(j, now) { var ps = pd(j.planned_start); return typeOf(j) === 'planned' && j.status === ANNOUNCED && ps && ps > now; }
+  function pctOf(j) { if (j.status === DONE) return 100; if (j.progress !== undefined && j.progress !== '' && !isNaN(+j.progress)) return Math.max(0, Math.min(100, +j.progress));
+    var i = STEPS[typeOf(j)].indexOf(j.status); return i < 0 ? 0 : AUTO[typeOf(j)][i]; }
+  function photoStrip(ids, limit) { var list = String(ids || '').split('|').filter(Boolean).slice(0, limit || 6); if (!list.length) return null;
+    return el('div', { cls: 'photos' }, list.map(function (id) { var demo = DEMO_PHOTO[id]; var href = demo || 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view';
+      var img = el('img', { src: demo || 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w600', alt: 'ภาพจากหน้างาน', loading: 'lazy', referrerpolicy: 'no-referrer' });
+      var a = el('a', { href: href, target: '_blank', rel: 'noopener' }, [img]); img.onerror = function () { a.textContent = 'เปิดดูรูป'; a.className = 'broken'; }; return a; })); }
+
+  function ring(j, pct) { var r = 45, c = 2 * Math.PI * r; var s = svgEl('svg', { viewBox: '0 0 104 104', 'aria-hidden': 'true' });
+    s.appendChild(svgEl('circle', { 'class': 'bgc', cx: 52, cy: 52, r: r }));
+    s.appendChild(svgEl('circle', { 'class': 'fg', cx: 52, cy: 52, r: r, 'stroke-dasharray': c, 'stroke-dashoffset': c * (1 - pct / 100) }));
+    var manual = j.progress !== undefined && j.progress !== '' && j.status !== DONE;
+    return el('div', { cls: 'ringw' }, [el('div', { cls: 'ring', role: 'img', 'aria-label': 'ความคืบหน้า ' + pct + '%' }, [s, el('b', { cls: 'num', text: pct + '%' })]), el('small', { text: manual ? 'ประเมินโดยหน้างาน' : 'ความคืบหน้า' })]); }
+
+  function clock(j, now) {
+    var eta = pd(j.eta), st = pd(j.started_at);
+    if (j.status === DONE) { var end = pd(j.last_update_at); return el('div', { cls: 'clock done' }, [el('div', { cls: 'lb', text: 'แล้วเสร็จเมื่อ ' + thd(j.last_update_at) }), el('span', { cls: 't', text: 'น้ำกลับสู่ปกติ' }), el('div', { cls: 'sub', text: st && end ? 'ใช้เวลาทั้งหมด ' + dur(end - st) : '' })]); }
+    if (isSoon(j, now)) { var ps = pd(j.planned_start); return el('div', { cls: 'clock', 'data-eta': j.planned_start, 'data-over': '0' }, [el('div', { cls: 'lb', text: 'จะเริ่มหยุดจ่ายน้ำในอีก' }), el('span', { cls: 't num', 'data-tick': '1', text: dur(ps - now, true) }), el('div', { cls: 'sub', text: thd(j.planned_start) + ' – ' + (eta ? hm(j.eta) : '-') })]); }
+    if (!eta) return el('div', { cls: 'clock unknown' }, [el('div', { cls: 'lb', text: 'เวลาที่คาดว่าแล้วเสร็จ' }), el('span', { cls: 't', text: 'กำลังประเมินเวลา' }), el('div', { cls: 'sub', text: 'จะเริ่มนับถอยหลังเมื่อหน้างานประเมินได้' })]);
+    var over = eta <= now;
+    return el('div', { cls: 'clock' + (over ? ' over' : ''), 'data-eta': j.eta, 'data-over': over ? '1' : '0' }, [
+      el('div', { cls: 'lb', text: over ? 'เลยเวลาที่ประเมินไว้ (' + hm(j.eta) + ')' : 'เหลือเวลาประมาณ' }),
+      el('span', { cls: 't num', 'data-tick': '1', text: dur(eta - now, true) }),
+      el('div', { cls: 'sub', text: over ? 'หน้างานกำลังทบทวนเวลาใหม่' : 'คาดว่าแล้วเสร็จ ' + thd(j.eta) })]); }
+
+  function steps(j) { var list = STEPS[typeOf(j)], i = Math.max(0, list.indexOf(j.status)), box = el('div', { cls: 'steps', 'aria-label': 'ขั้นตอน ' + j.status });
+    var bar = el('div', { cls: 'bar' }); bar.style.width = (80 * i / (list.length - 1)) + '%'; box.appendChild(bar);
+    list.forEach(function (s, k) { box.appendChild(el('div', { cls: 'step' + (k <= i ? ' on' : '') + (k === i ? ' cur' : '') }, [el('i'), SHORT[s] || s])); }); return box; }
+
+  function extBlock(j, ups) { var list = ups.slice().reverse().filter(function (u) { return u.eta && pd(u.eta); });
+    if (!list.length && pd(j.eta)) list = [{ eta: j.eta, at: j.started_at }];
+    var ch = []; for (var i = 1; i < list.length; i++) ch.push({ from: list[i - 1].eta, to: list[i].eta, at: list[i].at, why: list[i].eta_reason, d: pd(list[i].eta) - pd(list[i - 1].eta) });
+    if (!ch.length) return { first: list.length ? list[0].eta : '', node: null };
+    var tot = ch.reduce(function (s, c) { return s + c.d; }, 0);
+    var det = el('details', { cls: 'ext' }, [el('summary', { text: 'ขยายเวลา ' + ch.length + ' ครั้ง' + (tot > 0 ? ' · รวม +' + dur(tot) : '') }),
+      el('ol', {}, ch.map(function (c) { return el('li', {}, [hm(c.from) + ' → ' + hm(c.to) + ' (' + (c.d >= 0 ? '+' : '−') + dur(c.d) + ') · ' + (c.why || 'ไม่ได้ระบุสาเหตุ')]); }))]);
+    return { first: list[0].eta, node: det }; }
+
+  function advice(j) {
+    if (RESTORING.indexOf(j.status) >= 0) return el('div', { cls: 'advice restore' }, [el('h4', { text: 'เริ่มทยอยจ่ายน้ำแล้ว' }), el('p', { text: 'น้ำจะมาถึงแต่ละพื้นที่ไม่พร้อมกัน พื้นที่ปลายสายหรือที่สูงอาจใช้เวลานานกว่า ช่วงแรกน้ำอาจขุ่นหรือมีตะกอน' }),
+      el('ul', {}, [el('li', { text: 'เปิดก๊อกใกล้มาตรวัดน้ำทิ้งไว้จนน้ำใส ก่อนนำไปใช้' }), el('li', { text: 'งดใช้น้ำกับเครื่องซักผ้า เครื่องทำน้ำอุ่น และเครื่องกรองน้ำชั่วคราว' }), el('li', { text: 'ถ้ามีถังพักน้ำ ให้ระบายน้ำส่วนก้นถังทิ้ง' })])]);
+    if (j.status === DONE) return el('div', { cls: 'advice done' }, [el('p', { text: 'หากเปิดน้ำทิ้งแล้วยังขุ่น หรือน้ำยังไม่ไหลหรือไหลอ่อน กรุณาแจ้ง 1662 หรือ 0 7561 1354 · ขออภัยในความไม่สะดวกและขอบคุณที่รอ' })]);
+    return null; }
+
+  function card(j, ups, now) {
+    var t = typeOf(j), done = j.status === DONE, soon = isSoon(j, now), pct = pctOf(j);
+    var cls = 'job ' + (done ? 'done' : RESTORING.indexOf(j.status) >= 0 ? 'restore' : soon ? 'soon' : t === 'emergency' ? 'em' : 'pl');
+    var photos = ups.map(function (u) { return u.photo_ids; }).filter(Boolean).join('|');
+    var ext = extBlock(j, ups), last = pd(j.last_update_at);
+    var stale = !done && !soon && last && (now - last) > CONFIG.STALE_HOURS * 36e5;
+    var acts = el('div', { cls: 'acts' });
+    if (j.lat && j.lng) acts.appendChild(el('a', { href: 'https://www.google.com/maps?q=' + encodeURIComponent(j.lat + ',' + j.lng), target: '_blank', rel: 'noopener' }, ['📍 ดูแผนที่']));
+    var sh = el('button', { type: 'button' }, ['↗ แชร์งานนี้']); sh.addEventListener('click', function () { share(j); }); acts.appendChild(sh);
+    var tl = el('details', { cls: 'tl' }, [el('summary', { text: 'ความคืบหน้าทั้งหมด (' + ups.length + ')' }), el('ol', {}, ups.map(function (u) {
+      return el('li', {}, [el('time', { text: thd(u.at) }), el('div', { cls: 's' }, [u.status, u.progress ? el('span', { cls: 'pchip num', text: u.progress + '%' }) : null]),
+        u.progress_reason ? el('div', { cls: 'pdown', text: 'ความคืบหน้าลดลง · ' + u.progress_reason }) : null, el('p', { text: u.message }), photoStrip(u.photo_ids, 3)]); }))]);
+    if (openState[j.job_id]) tl.open = true; tl.addEventListener('toggle', function () { openState[j.job_id] = tl.open; });
+    var causeTxt = t === 'planned' ? j.cause_type : (j.cause_type === 'เหตุภายนอก' ? 'ท่อแตกจากเหตุภายนอก' : j.cause_type);
+    return el('article', { cls: cls, id: j.job_id }, [
+      el('div', { cls: 'jh' }, [el('span', { cls: 'tag ' + (t === 'planned' ? 'pl' : 'em'), text: t === 'planned' ? 'หยุดจ่ายน้ำตามแผน' : 'ท่อแตกฉุกเฉิน' }), j.area ? el('span', { cls: 'tag area', text: '📍 ' + j.area }) : null, el('span', { cls: 'tag st', text: j.status })]),
+      el('h3', { text: j.title }),
+      el('div', { cls: 'core' }, [ring(j, pct), clock(j, now)]),
+      steps(j),
+      j.affected ? el('div', { cls: 'impact' }, [impactIcon(), el('div', {}, [el('b', { text: 'พื้นที่ได้รับผลกระทบ' }), j.affected])]) : null,
+      advice(j), ext.node, photoStrip(photos, 6),
+      stale ? el('div', { cls: 'stale', text: 'ยังไม่มีข้อมูลใหม่เกิน ' + CONFIG.STALE_HOURS + ' ชั่วโมง สอบถามได้ที่ 1662' }) : null,
+      el('div', { cls: 'meta' }, [causeTxt ? el('span', {}, [(t === 'planned' ? 'ลักษณะงาน ' : 'สาเหตุ '), el('b', { text: causeTxt })]) : null,
+        el('span', {}, ['ผู้รับผิดชอบ ', el('b', { text: j.team || 'กปภ.สาขากระบี่' })]), el('span', {}, ['อัปเดต ', el('b', { cls: 'num', text: ago(j.last_update_at) })]),
+        ext.first && !done ? el('span', {}, [(t === 'planned' ? 'สิ้นสุดตามประกาศเดิม ' : 'ประเมินครั้งแรก '), el('b', { cls: 'num', text: hm(ext.first) })]) : null]),
+      acts, tl]); }
+  function impactIcon() { var s = svgEl('svg', { viewBox: '0 0 24 24', fill: 'none', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' });
+    s.appendChild(svgEl('path', { d: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z' })); return s; }
+
+  function share(j) { var url = CONFIG.SHORT_URL + '#' + encodeURIComponent(j.job_id), text = j.title + ' (' + j.status + ')';
+    if (navigator.share) { navigator.share({ title: 'งานซ่อมท่อ กปภ.สาขากระบี่', text: text, url: url }).catch(function () {}); return; }
+    window.open('https://line.me/R/msg/text/?' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener'); }
+
+  function render() {
+    var now = new Date(), q = $('q').value.trim().toLowerCase(), wk = 7 * 864e5;
+    var jobs = data.jobs.slice().sort(function (a, b) { return (pd(b.last_update_at) || 0) - (pd(a.last_update_at) || 0); });
+    var ok = function (j) { return (filter === 'all' || typeOf(j) === filter) && (!q || (j.title + ' ' + j.area + ' ' + j.affected).toLowerCase().indexOf(q) >= 0); };
+    var soon = jobs.filter(function (j) { return j.status !== DONE && isSoon(j, now); }).sort(function (a, b) { return pd(a.planned_start) - pd(b.planned_start); });
+    var act = jobs.filter(function (j) { return j.status !== DONE && !isSoon(j, now); });
+    var done = jobs.filter(function (j) { var d = pd(j.last_update_at); return j.status === DONE && d && now - d <= wk; });
+    $('nActive').textContent = act.length; $('nSoon').textContent = soon.length; $('nDone').textContent = done.length;
+    $('cActive').textContent = act.length ? act.length + ' งาน' : ''; $('cDone').textContent = done.length ? done.length + ' งาน' : '';
+    fill('active', act.filter(ok), now, q ? 'ไม่พบงานในพื้นที่ที่ค้นหา' : 'ขณะนี้ไม่มีงานซ่อมขนาดใหญ่');
+    fill('soon', soon.filter(ok), now, 'ไม่มีกำหนดการหยุดจ่ายน้ำ');
+    fill('done', done.filter(ok), now, 'ไม่มีรายการ');
+    var want = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+    if (!scrolled && want && document.getElementById(want)) { scrolled = true; document.getElementById(want).scrollIntoView(); }
+  }
+  function fill(id, jobs, now, empty) { var box = $(id); box.textContent = '';
+    if (!jobs.length) { box.appendChild(el('div', { cls: 'empty', text: empty })); return; }
+    jobs.forEach(function (j) { var ups = data.updates.map(function (u, i) { return { u: u, i: i }; }).filter(function (x) { return x.u.job_id === j.job_id; })
+      .sort(function (a, b) { return ((pd(b.u.at) || 0) - (pd(a.u.at) || 0)) || (b.i - a.i); }).map(function (x) { return x.u; }); box.appendChild(card(j, ups, now)); }); }
+  function tick() { var now = new Date(), flip = false;
+    document.querySelectorAll('.clock[data-eta]').forEach(function (c) { var e = pd(c.getAttribute('data-eta')); if ((e <= now ? '1' : '0') !== c.getAttribute('data-over')) { flip = true; return; } c.querySelector('[data-tick]').textContent = dur(e - now, true); });
+    if (flip) render(); }
+
+  /* ---------- โหลดข้อมูล: Apps Script · CSV (ลิงก์สั้น) · ตัวอย่าง ---------- */
+  function parseCsv(text) { var rows = [], row = [], cell = '', q = false; text = text.replace(/^﻿/, '');
+    for (var i = 0; i < text.length; i++) { var c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; } else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; } else if (c !== '\r') cell += c; }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    if (!rows.length) return []; var h = rows[0].map(function (x) { return x.trim(); });
+    return rows.slice(1).filter(function (r) { return r.join('').trim(); }).map(function (r) { var o = {}; h.forEach(function (k, j) { o[k] = (r[j] || '').trim(); }); return o; }); }
+  function done(res) { data = { jobs: res.jobs || [], updates: res.updates || [] }; $('err').hidden = true; $('liveText').textContent = 'อัปเดต ' + hm(new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 16)); render(); }
+  function fail() { $('err').textContent = 'โหลดข้อมูลล่าสุดไม่สำเร็จ ข้อมูลที่เห็นอาจไม่เป็นปัจจุบัน ลองใหม่อีกครั้ง หรือโทร 1662'; $('err').hidden = false; if (!data.jobs.length) render(); }
+  function load() {
+    if (window.google && google.script && google.script.run) { google.script.run.withSuccessHandler(done).withFailureHandler(fail).getPublicData(first); first = false; return; }
+    if (CONFIG.CSV_JOBS) { var bust = '&t=' + Math.floor(Date.now() / 6e4);
+      Promise.all([fetch(CONFIG.CSV_JOBS + bust).then(function (r) { if (!r.ok) throw 0; return r.text(); }), fetch(CONFIG.CSV_UPDATES + bust).then(function (r) { if (!r.ok) throw 0; return r.text(); })])
+        .then(function (t) { done({ jobs: parseCsv(t[0]), updates: parseCsv(t[1]) }); }).catch(fail); return; }
+    $('demo').hidden = false; $('staffLink').href = 'Staff.html'; done(demoData());
+  }
+  /* ---------- ข้อมูลตัวอย่าง (ใช้เมื่อเปิดไฟล์นอกระบบ) ---------- */
+  var DEMO_PHOTO = {};
+  function demoPhoto(label, sky) { return 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='" + sky + "'/><rect y='175' width='400' height='125' fill='#8b6b4c'/><rect x='50' y='200' width='300' height='36' rx='8' fill='#3f74ab'/><rect x='185' y='192' width='30' height='52' rx='4' fill='#e8b03a'/><text x='200' y='110' text-anchor='middle' font-family='Tahoma,sans-serif' font-size='24' fill='#1b3550'>" + label + "</text></svg>"); }
+  DEMO_PHOTO['demo-1'] = demoPhoto('ภาพสมมติ: เชื่อมท่อ', '#dce8f3'); DEMO_PHOTO['demo-2'] = demoPhoto('ภาพสมมติ: ขุดถึงจุดประสาน', '#e5eee2'); DEMO_PHOTO['demo-3'] = demoPhoto('ภาพสมมติ: ทดสอบแรงดัน', '#efe8dc');
+  function demoData() {
+    try { var saved = JSON.parse(localStorage.getItem('kbi_demo_v2') || 'null'); if (saved && saved.jobs) return { jobs: saved.jobs.filter(function (j) { return j.is_public !== 'ไม่'; }), updates: saved.updates.filter(function (u) { return !u.hidden; }) }; } catch (e) {}
+    var t = function (m) { return new Date(Date.now() + 7 * 36e5 + m * 6e4).toISOString().slice(0, 16); };
+    return { jobs: [
+      { job_id: 'KBI-2570-001', title: 'ตัดประสานท่อ HDPE 225 มม. ตรงข้ามตลาดคลองแห้ง', area: 'ต.อ่าวนาง', affected: 'น้ำไม่ไหลถึงไหลอ่อน ถ.หาดนพรัตน์ธารา ม.3 ม.4 ม.5', status: 'กำลังดำเนินการ', progress: '70', started_at: t(-390), eta: t(95), last_update_at: t(-20), job_type: 'planned', cause_type: 'ตัดประสานท่อ', planned_start: t(-390), team: 'ทีมซ่อมบำรุง งานบริการฯ', lat: '8.0405', lng: '98.8136' },
+      { job_id: 'KBI-2570-002', title: 'ท่อประธาน 200 มม. แตก ถนนมหาราช ซอย 9', area: 'ต.ปากน้ำ', affected: 'แรงดันน้ำลดลง ถนนมหาราช ซอย 7–11', status: 'ซ่อมเสร็จ เริ่มจ่ายน้ำ', progress: '', started_at: t(-200), eta: t(-25), last_update_at: t(-10), job_type: 'emergency', cause_type: 'เหตุภายนอก', team: 'ทีมซ่อมบำรุง งานบริการฯ' },
+      { job_id: 'KBI-2570-004', title: 'ล้างท่อประธาน ถนนเพชรเกษม ช่วงไสไทย', area: 'ต.ไสไทย', affected: 'น้ำไหลอ่อนถึงไม่ไหล ม.1 ม.2', status: 'ประกาศหยุดจ่ายน้ำ', progress: '', started_at: t(1260), eta: t(1620), last_update_at: t(-60), job_type: 'planned', cause_type: 'ล้างท่อ', planned_start: t(1260), team: 'ทีมซ่อมบำรุง งานบริการฯ' },
+      { job_id: 'KBI-2570-003', title: 'ซ่อมท่อ 150 มม. แตก ถนนอุตรกิจ', area: 'ต.กระบี่น้อย', affected: 'น้ำไหลอ่อน ม.2', status: 'น้ำกลับสู่ปกติ', progress: '100', started_at: t(-1600), eta: t(-1380), last_update_at: t(-1400), job_type: 'emergency', cause_type: 'ท่อแตกเอง', team: 'ทีมซ่อมบำรุง งานบริการฯ' }],
+    updates: [
+      { job_id: 'KBI-2570-001', at: t(-20), status: 'กำลังดำเนินการ', message: 'เชื่อมหัวแรกเรียบร้อย กำลังเชื่อมหัวที่สอง', progress: '70', photo_ids: 'demo-1', eta: t(95), eta_reason: 'ฝนตกหนัก ต้องหยุดงานเชื่อมชั่วคราว' },
+      { job_id: 'KBI-2570-001', at: t(-210), status: 'กำลังดำเนินการ', message: 'ขุดถึงจุดประสานแล้ว พบท่อเดิมเสียหายเพิ่ม ต้องตัดเปลี่ยนยาวขึ้น', progress: '35', progress_reason: 'พบท่อเสียหายมากกว่าที่ประเมิน', photo_ids: 'demo-2', eta: t(-30), eta_reason: 'จุดประสานลึกและมีน้ำจากคูระบายน้ำ' },
+      { job_id: 'KBI-2570-001', at: t(-300), status: 'เริ่มหยุดจ่ายน้ำ', message: 'ปิดประตูน้ำควบคุมพื้นที่', progress: '45' },
+      { job_id: 'KBI-2570-001', at: t(-1830), status: 'ประกาศหยุดจ่ายน้ำ', message: 'ประกาศหยุดจ่ายน้ำตามแผน', eta: t(-270) },
+      { job_id: 'KBI-2570-004', at: t(-60), status: 'ประกาศหยุดจ่ายน้ำ', message: 'ประกาศหยุดจ่ายน้ำเพื่อล้างท่อประธาน', eta: t(1620) },
+      { job_id: 'KBI-2570-002', at: t(-10), status: 'ซ่อมเสร็จ เริ่มจ่ายน้ำ', message: 'เปลี่ยนท่อเสร็จ เปิดประตูน้ำทยอยจ่ายน้ำ', photo_ids: 'demo-3' },
+      { job_id: 'KBI-2570-002', at: t(-80), status: 'กำลังซ่อม', message: 'กำลังเปลี่ยนท่อช่วงที่แตก' },
+      { job_id: 'KBI-2570-002', at: t(-200), status: 'รับแจ้ง', message: 'รับแจ้งเหตุ รถแบ็กโฮของผู้รับเหมาขุดโดนท่อ ส่งทีมช่างเข้าพื้นที่', eta: t(-25) },
+      { job_id: 'KBI-2570-003', at: t(-1400), status: 'น้ำกลับสู่ปกติ', message: 'แรงดันน้ำกลับสู่ระดับปกติ' },
+      { job_id: 'KBI-2570-003', at: t(-1600), status: 'รับแจ้ง', message: 'รับแจ้งเหตุ', eta: t(-1380) }] };
+  }
+  document.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { filter = b.dataset.t; document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); render(); }); });
+  $('q').addEventListener('input', render);
+  window.addEventListener('storage', function (e) { if (e.key === 'kbi_demo_v2') load(); });
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, CONFIG.REFRESH_SECONDS * 1000);
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
